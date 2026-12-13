@@ -1,0 +1,40 @@
+{
+  "director": [
+    "create_task",
+    "get_next_best_action",
+    "search_schools",
+    "search_students"
+  ],
+  "school": [
+    "calculate_school_score",
+    "create_task",
+    "get_next_best_action",
+    "get_school",
+    "search_schools"
+  ],
+  "student": [
+    "calculate_lead_score",
+    "draft_message",
+    "get_next_best_action",
+    "get_student",
+    "schedule_followup",
+    "search_students",
+    "update_student_fact"
+  ],
+  "admissions": [
+    "check_entry_requirement",
+    "check_study_award",
+    "get_programme"
+  ],
+  "campaign": [
+    "draft_message",
+    "schedule_followup",
+    "search_students"
+  ],
+  "event": [
+    "create_task",
+    "get_next_best_action",
+    "get_school",
+    "search_students"
+  ]
+}

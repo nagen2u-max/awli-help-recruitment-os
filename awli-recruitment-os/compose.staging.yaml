@@ -1,0 +1,34 @@
+# Overlay: docker compose --env-file .env.staging -f compose.yaml -f compose.staging.yaml ...
+# Bindings remain loopback. Place the approved HTTPS access gateway on this host.
+services:
+  api:
+    environment:
+      AWLI_ENV: staging
+      DEMO_MODE: 'true'
+      AI_ENABLED: 'false'
+      WHATSAPP_SEND_ENABLED: 'false'
+      COOKIE_SECURE: 'true'
+      APP_ORIGIN: ${APP_ORIGIN:?Set the exact approved HTTPS staging origin}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 1g
+  web:
+    environment:
+      COOKIE_SECURE: 'true'
+      APP_ORIGIN: ${APP_ORIGIN:?Set the exact approved HTTPS staging origin}
+    read_only: true
+    tmpfs: [/tmp, /app/.next/cache]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 1g
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  db:
+    mem_limit: 2g

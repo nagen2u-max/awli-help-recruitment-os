@@ -1,0 +1,441 @@
+[
+  {
+    "type": "function",
+    "name": "get_student",
+    "description": "get student using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "student_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "student_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "search_students",
+    "description": "search students using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "programme": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "qualification": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "query",
+        "programme",
+        "qualification"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "update_student_fact",
+    "description": "update student fact using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "student_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "student_id",
+        "field",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "get_school",
+    "description": "get school using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "school_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "school_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "search_schools",
+    "description": "search schools using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "get_programme",
+    "description": "get programme using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "check_entry_requirement",
+    "description": "check entry requirement using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "facts": {
+          "type": "object",
+          "properties": {
+            "credits": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "qualification": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "programme": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "credits",
+            "qualification",
+            "programme"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "key",
+        "facts"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "check_study_award",
+    "description": "check study award using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "facts": {
+          "type": "object",
+          "properties": {
+            "credits": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "qualification": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "programme": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "credits",
+            "qualification",
+            "programme"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "key",
+        "facts"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "calculate_lead_score",
+    "description": "calculate lead score using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "student_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "student_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "calculate_school_score",
+    "description": "calculate school score using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "school_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "school_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "create_task",
+    "description": "create task using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "student_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "school_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "student_id",
+        "school_id",
+        "title",
+        "deadline"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "draft_message",
+    "description": "draft message using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "student_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "body": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "student_id",
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "schedule_followup",
+    "description": "schedule followup using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "student_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "school_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "student_id",
+        "school_id",
+        "title",
+        "deadline"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "type": "function",
+    "name": "get_next_best_action",
+    "description": "get next best action using scoped application services; no approval or sending",
+    "strict": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "student_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "school_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "student_id",
+        "school_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
