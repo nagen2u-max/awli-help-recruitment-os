@@ -109,6 +109,8 @@ s=s.replace(toolbar,'              <p><a href="/director">Open Recruitment Direc
 fs.writeFileSync('app/page.tsx',s);
 console.log("Recruitment Director patch applied");
 AWLI_DIRECTOR_PATCH
+COPY v09 /tmp/v09
+RUN node /tmp/v09/patch.cjs
 RUN npm ci --no-audit --no-fund && npm run build
 FROM python:3.12-slim-bookworm
 WORKDIR /app
@@ -121,6 +123,8 @@ COPY --from=web /src/awli-recruitment-os/agents ./agents
 COPY --from=web --chown=awli:awli /src/awli-recruitment-os/frontend/.next/standalone ./web
 COPY --from=web --chown=awli:awli /src/awli-recruitment-os/frontend/.next/static ./web/.next/static
 COPY --from=web --chown=awli:awli /src/awli-recruitment-os/frontend/public ./web/public
+COPY v09/check.py /tmp/v09_check.py
+RUN PYTHONPATH=/app python /tmp/v09_check.py && rm /tmp/v09_check.py
 COPY railway-start.py ./railway-start.py
 USER awli
 CMD ["python","railway-start.py"]
