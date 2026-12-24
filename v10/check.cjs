@@ -1,0 +1,30 @@
+const {topics,classify}=require('./model.js');
+const assert=require('node:assert/strict');
+topics.forEach((t,i)=>{
+ assert.equal(classify(t[2])[0].k,i);
+ for(const word of t[1].split(' '))assert.equal(classify(word)[0].k,i);
+});
+assert.deepEqual(classify('hello'),[]);
+assert.deepEqual(classify('bincang yuran').map(x=>x.k).sort(),[0,1]);
+// Exercise browser controller without dependencies.
+const dom={},storage=new Map();
+const document={createElement:()=>({setAttribute(){}}),getElementById:id=>dom[id]??=( {selectedIndex:0,value:'',focus(){},replaceChildren(...children){this.children=children}} )};
+const localStorage={setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k),getItem:k=>storage.get(k)||null};
+require('node:vm').runInNewContext(require('node:fs').readFileSync(__dirname+'/ui.js','utf8'),{document,localStorage,topics,classify});
+dom.samples.children[0].onclick();
+dom.choices.children[0].onclick();
+dom.save.checked=true;dom.save.onchange();
+dom.play.onclick();dom.yes.onclick();dom.again.onclick();
+assert.match(dom.line.value,/parents/);
+assert(!JSON.stringify([...storage]).includes('parents'));
+dom.choices.children[0].onclick();
+assert.match(dom.draft.textContent,/unresolved/);
+dom.line.value='I feel worried about yuran and family';dom.run.onclick();
+assert.match(dom.evidence.textContent,/worried/);
+dom.choices.children[1].onclick();dom.play.onclick();dom.no.onclick();
+assert(!dom.play.hidden);
+dom.line.value='Please stop calling';dom.run.onclick();dom.play.onclick();
+assert(dom.again.hidden);
+dom.reset.onclick();
+assert.equal(storage.size,0);
+assert.equal(dom.line.value,'');

@@ -111,6 +111,8 @@ console.log("Recruitment Director patch applied");
 AWLI_DIRECTOR_PATCH
 COPY v09 /tmp/v09
 RUN node /tmp/v09/patch.cjs
+COPY v10 /tmp/v10
+RUN node /tmp/v10/check.cjs && node /tmp/v10/patch.cjs
 RUN npm ci --no-audit --no-fund && npm run build
 FROM python:3.12-slim-bookworm
 WORKDIR /app
