@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversation Lab · AWLI</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f5;color:#152f36;margin:0;font:16px/1.55 system-ui}main,nav{max-width:1110px;margin:auto;padding:20px}header{background:#12353c;color:white}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{justify-content:space-between}a{color:inherit}h1{font:normal clamp(34px,5vw,54px) Georgia;margin:16px 0 4px}h2{font-size:19px;margin:0 0 10px}p{margin:6px 0 15px}small,.note{font-size:14px;color:#51676c}section{background:white;border:1px solid #dce4e2;border-radius:16px;padding:22px;margin-bottom:16px}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}button,select,textarea{font:inherit;color:inherit;border:1px solid #b8cbcb;background:white;border-radius:9px;padding:9px 12px;max-width:100%}button{cursor:pointer;font-weight:600;font-size:14px;min-height:43px}button:hover,button[aria-pressed=true]{background:#dcf2ea;border-color:#18806a}.primary{background:#106955;color:white}.primary:hover{background:#154238}textarea{width:100%;display:block;margin:12px 0;resize:vertical}label{font-size:14px;font-weight:600;display:block;margin:12px 0 5px}select{width:100%}blockquote{font:23px/1.45 Georgia;margin:15px 0;background:#e7f4ef;padding:18px;border-radius:12px}summary{cursor:pointer;font-weight:600}#state{background:#173d45;color:white}#state small{color:#b8e6db}li{margin-bottom:10px}ol{padding-left:20px}input{accent-color:#106955}details{margin:14px 0}.tag{color:#a64924;font-weight:bold;letter-spacing:1.4px;font-size:12px}@media(max-width:760px){.grid{display:block}main{padding:12px}section{padding:16px}}
+</style>
+<header><nav><strong>AWLI &nbsp; / &nbsp; HELP</strong><a href="/">← Recruitment dashboard</a></nav></header>
+<main><h1>Conversation Lab</h1>
+<p>Practise a counselling conversation with a fictional student. Use invented details only.</p>
+<div class="grid"><div>
+<section><h2>1 &nbsp; Student’s words</h2><div id="samples" class="row"></div>
+<label for="line">Choose an example above or write a fictional message</label>
+<textarea id="line" maxlength="450" rows="3" autocomplete="off" spellcheck="false"></textarea>
+<div class="row"><button class="primary" id="run">Explore the message</button><button id="reset">Clear session</button></div>
+<p class="note">Runs in this tab. Nothing is sent to a student, AI service or CRM.</p>
+<div aria-live="polite"><strong id="signal"></strong><p id="evidence" class="note"></p></div>
+<div id="choices" class="row"></div>
+</section>
+<section id="reply" hidden><span class="tag">COUNSELLOR PRACTICE</span><h2>2 &nbsp; Try a response</h2>
+<div class="row" id="styles"></div>
+<blockquote id="draft"></blockquote>
+<details open><summary>Check assumptions</summary><p id="review"></p></details>
+<button id="play" class="primary">Simulate the next turn</button>
+<div id="out" hidden aria-live="polite"><h2 style="margin-top:20px">One possible reply</h2><p id="next"></p><small id="why"></small>
+<p>Was that approach useful for this exercise?</p><div class="row"><button id="yes">Useful</button><button id="no">Try another</button><button id="again">Continue with reply</button></div></div>
+</section>
+<section><h2>Session memory</h2><p class="note" id="memory">No turns yet.</p><ol id="history"></ol></section>
+</div><aside>
+<section id="state"><small>SIMULATED COACH</small><h2 id="mode"></h2><p id="goal"></p><small id="learning"></small></section>
+<section><h2>Set the scene</h2><p class="note">Choose the fictional student’s perspective. These details are never inferred.</p>
+<label for="feel">Stated feeling</label><select id="feel"><option>Unspecified</option><option>Worried</option><option>Curious</option><option>Overwhelmed</option><option>Excited</option></select>
+<label for="pref">Communication preference</label><select id="pref"><option>Unspecified</option><option>Explore together</option><option>Practical steps</option><option>Space to think</option></select>
+<label for="voice">Coach personality</label><select id="voice"><option>Warm</option><option>Concise</option><option>Reflective</option></select>
+<label><input type="checkbox" id="save"> Remember coach style and feedback on this device</label>
+<small id="storage">Off by default. Clearing the session also deletes saved preferences.</small>
+</section>
+<section><h2>How it works</h2><p class="note">A small neural network ranks five topics from English and Malay keywords. It cannot understand negation, irony or hidden motives. Confirm the topic before using it.</p>
+<p class="note">Coaching prompts and fictional reactions follow rules. They are unvalidated practice examples. Never use them to assess mental health, rank applicants or predict enrolment.</p></section>
+</aside></div></main>
+<script src="/lab/model.js"></script><script src="/lab/ui.js"></script></html>
