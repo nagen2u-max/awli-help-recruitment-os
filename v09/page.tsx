@@ -5,7 +5,24 @@ type Overview={campaigns:Campaign[];events:{id:string;name:string}[];captures_pe
 type Member={id:string;name:string;programme?:string;status:string;delivery:string};
 type Audience={counts:Record<string,number>;items:Member[];total:number;shown:number;cadence_days:number};
 type Mapping={awli_application_id:string;awli_student_id:string;student_name:string;programme:string;intake:string;application_status:string;documents_missing:number;crm_status:string;operation:string};
-type CRM={items:Mapping[];total:number;excluded:number};
+type CRM={items:Mapping[];total:number;excluded:number;pipeline:{
+  registrations:number;pending:number;students:number;without_application:number;applicants:number
+}};
+function RegistrationProgress({pipeline:p}:{pipeline:CRM["pipeline"]}){
+  return <section aria-label="Registration progress">
+    <h3>Registration progress</h3>
+    <dl style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(135px,1fr))",gap:10}}>
+      {([["Registrations",p.registrations],["Awaiting review",p.pending],["Linked students",p.students],
+         ["No application",p.without_application],["With applications",p.applicants]] as const).map(([label,n])=>
+        <div key={label} style={{background:"#eaf5f2",color:"#153e39",padding:14,borderRadius:10}}>
+          <dt>{label}</dt><dd style={{margin:0,fontSize:26,fontWeight:700}}>{n}</dd>
+        </div>)}
+    </dl>
+    <p>Counts cover fictional registrations across all events. Each linked student counts once, even with multiple applications. Existing applications also count.</p>
+    {p.pending>0&&<p><a href="/">Open Registration review on the dashboard</a> to check pending identities.</p>}
+    <h3>All synthetic applications</h3>
+  </section>
+}
 type QR={path:string;qr_data_uri:string|null;expires_in_days:number};
 const labels:Record<string,string>={DRAFT_REVIEW:"Eligible for draft review",DO_NOT_CONTACT:"Do not contact",GUARDIAN_REVIEW:"Guardian review required",MARKETING_PERMISSION_MISSING:"Marketing permission missing",NOT_MARKED_SYNTHETIC:"Not marked synthetic",NO_UNAMBIGUOUS_CONVERSATION:"No verified conversation",IDENTITY_REVIEW:"Identity review required",HUMAN_OWNERSHIP_REQUIRED:"Human ownership required",SERVICE_WINDOW_CLOSED:"Service window closed",APPROVAL_REQUIRED_SENDING_DISABLED:"Approval required; sending disabled",BLOCKED:"Blocked",REFERENCE_RECORDED:"Reference recorded",NO_CRM_REFERENCE:"No CRM reference",REVIEW_MAPPING:"Review existing mapping",REVIEW_CREATE:"Review new mapping"};
 const fmt=(x:string)=>labels[x]||x;
@@ -39,7 +56,7 @@ export default function Studio(){
       {qr&&<div style={{marginTop:18}}>{qr.qr_data_uri&&<img src={qr.qr_data_uri} width={260} height={260} alt="Scan to open synthetic AWLI event registration" style={{display:"block",background:"white",maxWidth:"100%"}}/>}<p>Expires after {qr.expires_in_days} days. For staging testers only.</p><label>Registration link<input readOnly value={typeof window!=="undefined"?new URL(qr.path,window.location.origin).href:qr.path} onFocus={e=>e.currentTarget.select()}/></label><a href={qr.path} target="_blank" rel="noreferrer">Open test registration form</a>{qr.qr_data_uri&&<> · <a href={qr.qr_data_uri} download="AWLI-demo-registration.svg">Save QR code</a></>}</div>}
       <p>Open Registration review on the <a href="/">main dashboard</a> to resolve identity before creating a Student 360 record.</p></section>}
     {overview&&tab==="crm"&&<section className="panel" style={box}><h2>CRM field mapping</h2><p>Dry-run of synthetic applications. No Freshsales credentials are used and no external records are created or updated.</p><button className="primary" disabled={busy} onClick={()=>void run(async()=>{setCRM(await request("crm-preview"))})}>Preview mappings</button>
-      {crm&&<><p>{crm.total} synthetic applications · {crm.excluded} non-synthetic records excluded · {crm.items.length} shown.</p><div style={{overflowX:"auto"}}><table><thead><tr><th>Prospect / AWLI ID</th><th>Programme &amp; intake</th><th>Application status</th><th>Missing docs</th><th>CRM action review</th></tr></thead><tbody>{crm.items.map(x=><tr key={x.awli_application_id}><td>{x.student_name}<br/><small>{x.awli_application_id}</small></td><td>{x.programme} · {x.intake}</td><td>{x.application_status}</td><td>{x.documents_missing}</td><td>{fmt(x.crm_status)}<br/><small>{fmt(x.operation)}</small></td></tr>)}</tbody></table></div>{crm.items.length===0&&<p>No synthetic applications to map.</p>}</>}
+      {crm&&<><RegistrationProgress pipeline={crm.pipeline}/><p>{crm.total} synthetic applications · {crm.excluded} non-synthetic records excluded · {crm.items.length} shown.</p><div style={{overflowX:"auto"}}><table><thead><tr><th>Prospect / AWLI ID</th><th>Programme &amp; intake</th><th>Application status</th><th>Missing docs</th><th>CRM action review</th></tr></thead><tbody>{crm.items.map(x=><tr key={x.awli_application_id}><td>{x.student_name}<br/><small>{x.awli_application_id}</small></td><td>{x.programme} · {x.intake}</td><td>{x.application_status}</td><td>{x.documents_missing}</td><td>{fmt(x.crm_status)}<br/><small>{fmt(x.operation)}</small></td></tr>)}</tbody></table></div>{crm.items.length===0&&<p>No synthetic applications to map.</p>}</>}
       <p>Before live integration: confirm HELP's CRM schema, ownership rules, approved credentials and privacy approvals.</p></section>}
   </main>
 }

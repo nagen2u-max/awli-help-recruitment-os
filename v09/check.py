@@ -60,10 +60,21 @@ assert public_capture(form,ticket)['status']=='RECEIVED'
 with Session() as db:
     captures=db.scalars(select(Capture)).all()
     assert len(captures)==1 and captures[0].profile['synthetic'] is True
+    pending=crm_preview(p,db)['pipeline']
+    assert pending==dict(registrations=1,pending=1,students=0,without_application=0,applicants=0)
     result=review_capture(captures[0].id,S.CaptureReview(evidence='Synthetic fixture identity review'),p,db)
     assert result['status']=='RESOLVED'
     s=db.get(Student,result['student_id']); assert s.profile['synthetic'] is True and s.minor and not s.guardian_verified
     updated=campaign_audience(campaign_id,p,db)
     assert updated['counts']['GUARDIAN_REVIEW']==1
+    from app.main import create_application
+    assert crm_preview(p,db)['pipeline']==dict(registrations=1,pending=0,students=1,without_application=1,applicants=0)
+    for programme in ('Business','Psychology'):
+        application=create_application(S.ApplicationCreate(student_id=s.id,programme=programme,intake='Demo 2027'),p,db)
+        preview=crm_preview(p,db)
+        assert preview['pipeline']==dict(registrations=1,pending=0,students=1,without_application=0,applicants=1)
+        assert any(i['awli_application_id']==application['id'] and i['awli_student_id']==s.id
+                   and i['operation']=='REVIEW_CREATE' and not i['external_transfer'] for i in preview['items'])
+    assert preview['total']==3 and not preview['external_transfer']
     db.rollback()
 print('v0.9 isolated campaign, capture, QR and CRM checks passed')

@@ -136,6 +136,19 @@ def crm_preview(p:P, db:D):
                       'crm_status':'REFERENCE_RECORDED' if a.crm_id else 'NO_CRM_REFERENCE',
                       'operation':'REVIEW_MAPPING' if a.crm_id else 'REVIEW_CREATE',
                       'external_transfer':False})
+    # Count registrations separately from unique students and applications.
+    registrations=[c for c in rows(db,Capture,p.tenant_id)
+                   if (c.profile or {}).get('synthetic') is True]
+    linked={c.student_id for c in registrations
+            if c.status=='RESOLVED' and c.student_id in students}
+    applicants=linked.intersection(a.student_id for a in apps)
+    pipeline={
+        'registrations':len(registrations),
+        'pending':sum(c.status=='PENDING' for c in registrations),
+        'students':len(linked),
+        'without_application':len(linked-applicants),
+        'applicants':len(applicants),
+    }
     audit(db,p,'crm.mapping_previewed',details={'count':len(items)})
     return {'items':items[:200],'total':len(items),'excluded':len(apps)-len(items),
-            'mode':'DRY_RUN','external_transfer':False}
+            'mode':'DRY_RUN','external_transfer':False,'pipeline':pipeline}
